@@ -3,463 +3,319 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ហាងលក់ទំនិញអនឡាញ</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>កម្មវិធីជូនពរឆ្នាំថ្មី - Khmer Frame Style</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanuman:wght@400;700&family=Moul&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gold: #ffd700;
+        --dark-green: #043904;
+      }
+
+      body {
+        font-family: "Hanuman", serif;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: #021a02;
+        overflow: hidden;
+      }
+
+      .bg-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20210101/pngtree-khmer-frame-kbach-image_523636.jpg");
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.6);
+        z-index: -1;
+      }
+
+      .flower {
+        position: absolute;
+        top: -20px;
+        color: #ff99cc;
+        font-size: 20px;
+        pointer-events: none;
+        animation: fall linear forwards;
+        z-index: 1;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+        }
+      }
+
+      .card {
+        width: 90%;
+        max-width: 450px;
+        background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20210101/pngtree-khmer-frame-kbach-image_523636.jpg");
+        background-size: cover;
+        background-position: center;
+        padding: 25px;
+        text-align: center;
+        position: relative;
+        z-index: 10;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+        color: var(--gold);
+        backdrop-filter: blur(5px);
+        animation: zoomIn 0.6s ease-out;
+        border: 2px solid var(--gold);
+        border-radius: 10px;
+      }
+
+      @keyframes zoomIn {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      h1 {
+        font-family: "Moul";
+        font-size: 22px;
+        color: rgb(239, 174, 12);
+        margin-top: 0;
+        text-shadow: 1px 1px 1px #000;
+      }
+
+      .photo-frame {
+        width: 140px;
+        height: 160px;
+        margin: 15px auto;
+        border-radius: 20px 20px 0 0;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 0 15px var(--gold);
+        border: 1px solid var(--gold);
+      }
+
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid var(--gold);
+        color: #000;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-family: "Hanuman";
+      }
+
+      .btn-main {
+        background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728);
+        color: #000;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        font-family: "Moul";
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: 0.3s;
+      }
+
+      .btn-main:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+      }
+
+      #result-view {
+        display: none;
+        animation: fadeIn 1s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .moul-name {
+        font-family: "Moul";
+        font-size: 18px;
+        margin: 15px 0;
+        color: #edc00b;
+        text-shadow: 1px 1px 3px #000;
+      }
+    </style>
   </head>
   <body>
-    <header>
-      <div class="logo">KhmerShop</div>
+    <div class="bg-overlay"></div>
 
-      <nav class="nav-links" id="navLinks">
-        <button class="close-menu-btn" id="closeMenuBtn">&times;</button>
-        <a href="#">ទំព័រដើម</a>
-        <a href="#">ទំនិញ</a>
-        <a href="#">ប្រូម៉ូសិន</a>
-        <a href="#">អំពីយើង</a>
-      </nav>
+    <div class="card">
+      <div id="input-view">
+        <h1>សួស្តីឆ្នាំថ្មី ២០២៦</h1>
 
-      <div class="header-icons">
-        <div class="search-box">
-          <input type="text" id="searchInput" placeholder="ស្វែងរកទំនិញ..." />
-          <button class="search-btn">🔍</button>
+        <div class="photo-frame" id="preview-box">
+          <span id="txt" style="font-size: 10px; color: #ccc">រូបថត</span>
+          <img id="user-img" style="display: none" />
         </div>
 
-        <button class="add-product-btn" id="openModalBtn">+ ថែមទំនិញ</button>
-
-        <button class="icon-btn" id="cartBtn">
-          🛒 <span class="cart-count" id="cartCount">0</span>
-        </button>
-
-        <button class="icon-btn menu-toggle" id="menuToggle">☰</button>
-      </div>
-    </header>
-
-    <div class="slider-section">
-      <div class="slider-container">
-        <div class="slides" id="slides">
-          <div class="slide">
-            <img
-              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1200&auto=format&fit=crop"
-              alt="Slide 1"
-              class="slide-img"
-            />
-            <div class="slide-content">
-              <h2>បញ្ចុះតម្លៃពិសេស 50%</h2>
-              <p>សម្រាប់ទំនិញអេឡិចត្រូនិកគ្រប់ប្រភេទ</p>
-              <a href="#" class="slide-btn">ទិញឥឡូវនេះ</a>
-            </div>
-          </div>
-
-          <div class="slide">
-            <img
-              src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop"
-              alt="Slide 2"
-              class="slide-img"
-            />
-            <div class="slide-content">
-              <h2>ម៉ូដទាន់សម័យ</h2>
-              <p>ជម្រើសសម្លៀកបំពាក់មកថ្មី ល្អដាច់គេ</p>
-              <a href="#" class="slide-btn">មើលម៉ូដថ្មី</a>
-            </div>
-          </div>
-
-          <div class="slide">
-            <img
-              src="https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?q=80&w=1200&auto=format&fit=crop"
-              alt="Slide 3"
-              class="slide-img"
-            />
-            <div class="slide-content">
-              <h2>ដឹកជញ្ជូនឥតគិតថ្លៃ</h2>
-              <p>សម្រាប់ការទិញចាប់ពី $20 ឡើងទៅ</p>
-              <a href="#" class="slide-btn">ស្វែងរកទំនិញ</a>
-            </div>
-          </div>
-        </div>
-
-        <button class="slider-arrow prev-arrow" id="prevSlide">❮</button>
-        <button class="slider-arrow next-arrow" id="nextSlide">❯</button>
-
-        <div class="slider-dots" id="sliderDots">
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="main-content">
-      <h2 class="section-title">ទំនិញទាំងអស់</h2>
-
-      <div class="product-grid" id="productGrid">
-        <div class="product-card">
-          <img
-            src="https://i.pinimg.com/1200x/ea/c0/74/eac0740a04efab95adb5fa8c1b332e5a.jpg"
-            alt="កាសប្ល៊ូធូស"
-            class="product-img"
-          />
-          <div class="product-info">
-            <div class="product-title">កាសប្ល៊ូធូសឥតខ្សែ (New Gen)</div>
-            <div class="product-price">$29.00</div>
-            <div class="btn-group">
-              <button
-                class="btn btn-cart add-to-cart-btn"
-                data-name="កាសប្ល៊ូធូសឥតខ្សែ (New Gen)"
-              >
-                ដាក់កន្ត្រក
-              </button>
-              <button
-                class="btn btn-buy"
-                data-name="កាសប្ល៊ូធូសឥតខ្សែ (New Gen)"
-              >
-                ទិញ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <img
-            src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=400&auto=format&fit=crop"
-            alt="ស្បែកជើង"
-            class="product-img"
-          />
-          <div class="product-info">
-            <div class="product-title">ស្បែកជើងប៉ាត់តា Sport</div>
-            <div class="product-price">$45.50</div>
-            <div class="btn-group">
-              <button
-                class="btn btn-cart add-to-cart-btn"
-                data-name="ស្បែកជើងប៉ាត់តា Sport"
-              >
-                ដាក់កន្ត្រក
-              </button>
-              <button class="btn btn-buy" data-name="ស្បែកជើងប៉ាត់តា Sport">
-                ទិញ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <img
-            src="https://i.pinimg.com/736x/ec/bd/c6/ecbdc6dd6fae8a81f47cfa2b932bc5c6.jpg"
-            alt="ទូរសព្ទ"
-            class="product-img"
-          />
-          <div class="product-info">
-            <div class="product-title">ទូរសព្ទទំនើប</div>
-            <div class="product-price">$500.00</div>
-            <div class="btn-group">
-              <button
-                class="btn btn-cart add-to-cart-btn"
-                data-name="ទូរសព្ទទំនើប"
-              >
-                ដាក់កន្ត្រក
-              </button>
-              <button class="btn btn-buy" data-name="ទូរសព្ទទំនើប">ទិញ</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <img
-            src="https://i.pinimg.com/1200x/50/e8/33/50e833110c432c3acf8ea203450a3371.jpg"
-            alt="Speaker"
-            class="product-img"
-          />
-          <div class="product-info">
-            <div class="product-title">Speaker ប្ល៊ូធូស</div>
-            <div class="product-price">$45.50</div>
-            <div class="btn-group">
-              <button
-                class="btn btn-cart add-to-cart-btn"
-                data-name="Speaker ប្ល៊ូធូស"
-              >
-                ដាក់កន្ត្រក
-              </button>
-              <button class="btn btn-buy" data-name="Speaker ប្ល៊ូធូស">
-                ទិញ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <img
-            src="https://i.pinimg.com/736x/22/c1/8a/22c18a69d3e0dc4dfde4a9dc960a33c5.jpg"
-            alt="PowerBank"
-            class="product-img"
-          />
-          <div class="product-info">
-            <div class="product-title">PowerBank កម្លាំងខ្លាំង</div>
-            <div class="product-price">$70.50</div>
-            <div class="btn-group">
-              <button
-                class="btn btn-cart add-to-cart-btn"
-                data-name="PowerBank កម្លាំងខ្លាំង"
-              >
-                ដាក់កន្ត្រក
-              </button>
-              <button class="btn btn-buy" data-name="PowerBank កម្លាំងខ្លាំង">
-                ទិញ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <img
-            src="https://i.pinimg.com/736x/91/c3/82/91c382be2031c07666296ed9e5db4eeb.jpg"
-            alt="ម៉ាស៊ីនព្រីន"
-            class="product-img"
-          />
-          <div class="product-info">
-            <div class="product-title">ម៉ាស៊ីនព្រីនខ្នាតតូច</div>
-            <div class="product-price">$150.50</div>
-            <div class="btn-group">
-              <button
-                class="btn btn-cart add-to-cart-btn"
-                data-name="ម៉ាស៊ីនព្រីនខ្នាតតូច"
-              >
-                ដាក់កន្ត្រក
-              </button>
-              <button class="btn btn-buy" data-name="ម៉ាស៊ីនព្រីនខ្នាតតូច">
-                ទិញ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <img
-            src="https://i.pinimg.com/736x/d0/7e/f6/d07ef604a7bc34a86b7c8de4f4fa99b1.jpg"
-            alt="មួក"
-            class="product-img"
-          />
-          <div class="product-info">
-            <div class="product-title">មួកប៉ារ៉ាកូរ៉េ</div>
-            <div class="product-price">$45.50</div>
-            <div class="btn-group">
-              <button
-                class="btn btn-cart add-to-cart-btn"
-                data-name="មួកប៉ារ៉ាកូរ៉េ"
-              >
-                ដាក់កន្ត្រក
-              </button>
-              <button class="btn btn-buy" data-name="មួកប៉ារ៉ាកូរ៉េ">
-                ទិញ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <img
-            src="https://i.pinimg.com/736x/65/f5/9d/65f59d0d0702c671311d9363c808b7a4.jpg"
-            alt="ខោនារី"
-            class="product-img"
-          />
-          <div class="product-info">
-            <div class="product-title">ខោនារីម៉ូដថ្មី</div>
-            <div class="product-price">$45.50</div>
-            <div class="btn-group">
-              <button
-                class="btn btn-cart add-to-cart-btn"
-                data-name="ខោនារីម៉ូដថ្មី"
-              >
-                ដាក់កន្ត្រក
-              </button>
-              <button class="btn btn-buy" data-name="ខោនារីម៉ូដថ្មី">
-                ទិញ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <img
-            src="https://i.pinimg.com/736x/5c/a0/b6/5ca0b6e9c8d8657c538c8eaee283090b.jpg"
-            alt="ខោ"
-            class="product-img"
-          />
-          <div class="product-info">
-            <div class="product-title">ខោខូវប៊យបុរស</div>
-            <div class="product-price">$24.50</div>
-            <div class="btn-group">
-              <button
-                class="btn btn-cart add-to-cart-btn"
-                data-name="ខោខូវប៊យបុរស"
-              >
-                ដាក់កន្ត្រក
-              </button>
-              <button class="btn btn-buy" data-name="ខោខូវប៊យបុរស">ទិញ</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <img
-            src="https://i.pinimg.com/736x/73/9c/eb/739cebd4ae13e4027f55f40656509845.jpg"
-            alt="អាវ"
-            class="product-img"
-          />
-          <div class="product-info">
-            <div class="product-title">អាវសាច់ត្រជាក់</div>
-            <div class="product-price">$20.50</div>
-            <div class="btn-group">
-              <button
-                class="btn btn-cart add-to-cart-btn"
-                data-name="អាវសាច់ត្រជាក់"
-              >
-                ដាក់កន្ត្រក
-              </button>
-              <button class="btn btn-buy" data-name="អាវសាច់ត្រជាក់">
-                ទិញ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <img
-            src="https://i.pinimg.com/1200x/e5/26/e8/e526e80c4870e16e7b2de6bbaf9f45c3.jpg"
-            alt="កាតាប"
-            class="product-img"
-          />
-          <div class="product-info">
-            <div class="product-title">កាតាបស្ពាយបុរស</div>
-            <div class="product-price">$45.50</div>
-            <div class="btn-group">
-              <button
-                class="btn btn-cart add-to-cart-btn"
-                data-name="កាតាបស្ពាយបុរស"
-              >
-                ដាក់កន្ត្រក
-              </button>
-              <button class="btn btn-buy" data-name="កាតាបស្ពាយបុរស">
-                ទិញ
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="view-all">
-        <a href="#">មើលទំនិញទាំងអស់</a>
-      </div>
-
-      <div id="noData" class="no-data-section" style="display: none">
-        <div class="no-data-icon">🔍</div>
-        <p>រកមិនឃើញទំនិញទេ!</p>
-      </div>
-    </div>
-
-    <div class="modal" id="productModal">
-      <div class="modal-content">
-        <span class="close-btn" id="closeModalBtn">&times;</span>
-        <h3>បន្ថែមទំនិញថ្មី</h3>
-
-        <div class="form-group">
-          <label>ឈ្មោះទំនិញ៖</label>
-          <input type="text" id="pName" placeholder="ឧ. នាឡិកាដៃទំនើប" />
-        </div>
-
-        <div class="form-group">
-          <label>តម្លៃ ($)៖</label>
-          <input type="number" id="pPrice" placeholder="ឧ. 25.00" />
-        </div>
-
-        <div class="form-group">
-          <label>Link រូបភាព៖</label>
-          <input type="text" id="pImg" placeholder="បញ្ចូល Link រូបភាព" />
-        </div>
-
-        <button class="submit-btn" id="saveProductBtn">រក្សាទុក</button>
-      </div>
-    </div>
-
-    <div class="modal" id="buyModal">
-      <div class="modal-content">
-        <span class="close-btn" id="closeBuyModal">&times;</span>
-        <h3 id="buyModalTitle">ឈ្មោះទំនិញ</h3>
-
-        <div class="form-group">
-          <label>ជ្រើសរើសទំហំ (Size)៖</label>
-          <div class="size-selector">
-            <button class="size-btn active" data-size="S">S</button>
-            <button class="size-btn" data-size="M">M</button>
-            <button class="size-btn" data-size="L">L</button>
-            <button class="size-btn" data-size="XL">XL</button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>ចំនួន (Quantity)៖</label>
-          <div class="qty-selector">
-            <button id="minusQty">-</button>
-            <input type="number" id="buyQty" value="1" min="1" readonly />
-            <button id="plusQty">+</button>
-          </div>
-        </div>
-
-        <button
-          class="submit-btn"
-          id="confirmBuyBtn"
-          style="background-color: #1d710a"
-        >
-          បញ្ជាក់
-        </button>
-      </div>
-    </div>
-
-    <div class="modal" id="cartModal">
-      <div class="modal-content" style="max-width: 500px">
-        <span class="close-btn" id="closeCartModal">&times;</span>
-        <h3>កន្ត្រកទំនិញរបស់អ្នក</h3>
-
-        <div class="cart-items-container" id="cartItemsContainer">
-          <p style="text-align: center; color: #999">
-            មិនទាន់មានទំនិញក្នុងកន្ត្រកទេ
-          </p>
-        </div>
-
-        <div class="cart-summary" id="cartSummary" style="display: none">
-          <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee" />
-          <div
+        <div class="upload-area">
+          <label
             style="
-              display: flex;
-              justify-content: space-between;
-              font-weight: bold;
+              cursor: pointer;
+              font-size: 12px;
+              padding: 5px 15px;
+              border-radius: 4px;
+              background-color: rgba(0, 0, 0, 0.5);
+              color: #fff;
+              border: 0.5px solid var(--gold);
             "
           >
-            <span>សរុបរួម៖</span>
-            <span id="totalCartPrice" style="color: #ff4757">$0.00</span>
-          </div>
-          <button class="submit-btn" style="background-color: #ff4757">
-            ទៅកាន់កន្លែងគិតលុយ
-          </button>
+            📷 បញ្ចូលរូបភាព
+            <input
+              type="file"
+              accept="image/*"
+              style="display: none"
+              onchange="loadImg(event)"
+            />
+          </label>
         </div>
+
+        <input
+          type="text"
+          id="nameIn"
+          placeholder="ឈ្មោះអ្នកទទួល (ឧទាហរណ៍៖ លោកពូ...)"
+        />
+        <textarea
+          id="wishIn"
+          rows="3"
+          placeholder="សរសេរពាក្យជូនពរ (ទុកទំនេរដើម្បីប្រើពាក្យជូនពរស្វ័យប្រវត្តិ)..."
+        ></textarea>
+
+        <button class="btn-main" onclick="showFinal()">បង្កើតលិខិតជូនពរ</button>
+      </div>
+
+      <div id="result-view">
+        <h1 style="font-size: 18px; text-shadow: 2px 2px 4px #000">
+          សួស្តីឆ្នាំថ្មី
+        </h1>
+        <div class="photo-frame" id="final-img-box"></div>
+        <div class="moul-name" id="nameOut"></div>
+        <p
+          id="wishOut"
+          style="
+            font-size: 14px;
+            line-height: 1.8;
+            color: #2c1111;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 10px;
+            border-radius: 5px;
+          "
+        ></p>
+        <div style="margin: 20px 0">✨ 🌸 ✨</div>
+        <button
+          onclick="location.reload()"
+          style="
+            background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728);
+            border: 1px solid #fff;
+            color: #180202;
+            padding: 5px 15px;
+            font-size: 10px;
+            cursor: pointer;
+            border-radius: 4px;
+          "
+        >
+          ធ្វើសាជាថ្មី
+        </button>
       </div>
     </div>
 
-    <footer>
-      <div class="footer-container">
-        <div>
-          <h3>KhmerShop</h3>
-          <p>យើងខ្ញុំផ្តល់ជូននូវទំនិញដែលមានគុណភាពខ្ពស់ និងតម្លៃសមរម្យបំផុត។</p>
-        </div>
-        <div>
-          <h4>ទំនាក់ទំនង</h4>
-          <p>📍 ភ្នំពេញ, ប្រទេសកម្ពុជា</p>
-          <p>📞 +855 12 345 678</p>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 KhmerShop. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
-      </div>
-    </footer>
+    <script>
+      // ១. ចលនាធ្លាក់ផ្កាឈូក
+      function createFlower() {
+        const flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerHTML = "🌸";
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = Math.random() * 3 + 4 + "s";
+        flower.style.opacity = Math.random();
+        document.body.appendChild(flower);
+        setTimeout(() => flower.remove(), 6000);
+      }
+      setInterval(createFlower, 500);
 
-    <script src="script.js"></script>
+      // ២. Load រូបថត
+      let uploadedImg = "";
+      function loadImg(event) {
+        const output = document.getElementById("user-img");
+        const txt = document.getElementById("txt");
+        uploadedImg = URL.createObjectURL(event.target.files[0]);
+        output.src = uploadedImg;
+        output.style.display = "block";
+        txt.style.display = "none";
+      }
+
+      // ៣. បង្ហាញលទ្ធផលចុងក្រោយ
+      function showFinal() {
+        const name = document.getElementById("nameIn").value.trim();
+        const userWish = document.getElementById("wishIn").value.trim();
+
+        if (!name) {
+          alert("សូមបញ្ចូលឈ្មោះអ្នកទទួល!");
+          return;
+        }
+
+        // បញ្ជីពាក្យជូនពរដែលប្រើ Template Literal ដើម្បីបញ្ចូលឈ្មោះ (${name})
+        const defaultWishes = [
+          `ក្នុងឱកាសពិធីបុណ្យចូលឆ្នាំថ្មីប្រពៃណីជាតិខ្មែរនេះ សូមជូនពរឱ្យ ${name} ទទួលបាននូវសុខភាពល្អបរិបូរណ៍ កម្លាំងមាំមួន ប្រាជ្ញាឈ្លាសវៃ និងសម្រេចបានគ្រប់ភារកិច្ច។`,
+          `សូមទេវតាឆ្នាំថ្មី ជួយបីបាច់ថែរក្សា ${name} និងក្រុមគ្រួសារ ឱ្យជួបតែសេចក្តីសុខ សេចក្តីចម្រើន ត្រជាក់ត្រជុំ និងមានលាភជ័យគ្រប់ទិវារាត្រី។`,
+          `សូមឱ្យឆ្នាំថ្មីនេះ ក្លាយជាឆ្នាំនៃជោគជ័យ សំណាងល្អ និងសុភមង្គលមហាសាល សម្រាប់ ${name} និងមនុស្សជាទីស្រលាញ់។`,
+          `ក្នុងឱកាសពិធីបុណ្យចូលឆ្នាំថ្មីប្រពៃណីជាតិខ្មែរ ឆ្នាំនេះ សូមគោរពជូនពរឱ្យ ${name} និងក្រុមគ្រួសារ ជួបតែសេចក្តីសុខ សុភមង្គល និងជោគជ័យគ្រប់ភារកិច្ច។ សូមឱ្យទេវតាឆ្នាំថ្មីតាមជួយថែរក្សា ការពារ ប្រគល់នូវពុទ្ធពរទាំងបួនប្រការគឺ អាយុ វណ្ណៈ សុខៈ និងពលៈ កុំបីឃ្លៀងឃ្លាតឡើយ។ សួស្តីឆ្នាំថ្មី!`,
+          `ក្នុងឱកាសពិធីបុណ្យចូលឆ្នាំថ្មីប្រពៃណីជាតិខ្មែរ ឆ្នាំថ្មី នេះ សូមគោរពជូនពរ និងសាទរដោយក្តីរីករាយបំផុតដល់​${name}។ សូមឱ្យទេវតាឆ្នាំថ្មី ព្រះនាម មណ្ឌាទេវី តាមជួយបីបាច់ថែរក្សា និងប្រោះព្រំសព្វសាធុការពរជ័យ ដល់លោកអ្នក និងក្រុមគ្រួសារ ឱ្យជួបតែសេចក្តីសុខក្សេមក្សាន្ត សម្រេចបាននូវជោគជ័យដ៏ត្រចះត្រចង់ក្នុងគ្រប់ភារកិច្ច និងការងារគ្រប់ជំពូក។ សូមឱ្យទទួលបាននូវសុខភាពមាំមួន បញ្ញាឈ្លាសវៃ មានទ្រព្យសម្បត্এស্টিকস্টম্গ នিহায় সম্পন্ন হওয়া যাবে। সিউসি নতুন বছর!`,
+        ];
+
+        document.getElementById("input-view").style.display = "none";
+        document.getElementById("result-view").style.display = "block";
+
+        document.getElementById("nameOut").innerText = "ជូនចំពោះ៖ " + name;
+
+        // ពិនិត្យលក្ខខណ្ឌ៖ បើអ្នកប្រើមិនសរសេរពាក្យជូនពរខ្លួនឯង វានឹងរើសយកពី defaultWishes
+        if (userWish === "") {
+          const randomWish =
+            defaultWishes[Math.floor(Math.random() * defaultWishes.length)];
+          document.getElementById("wishOut").innerText = randomWish;
+        } else {
+          document.getElementById("wishOut").innerText = userWish;
+        }
+
+        // បង្ហាញរូបភាព
+        if (uploadedImg) {
+          document.getElementById("final-img-box").innerHTML =
+            `<img src="${uploadedImg}">`;
+        } else {
+          document.getElementById("final-img-box").innerHTML =
+            `<span style="font-size:40px;">🇰🇭</span>`;
+        }
+      }
+    </script>
   </body>
 </html>
